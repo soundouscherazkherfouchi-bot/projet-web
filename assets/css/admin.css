@@ -1,0 +1,208 @@
+/* Admin area styles (login + layout). Owned by member A. */
+:root {
+  --primary: #1f4e79;
+  --primary-dark: #163a5a;
+  --bg: #f4f6f9;
+  --text: #1c2733;
+  --border: #d5dbe3;
+  --ok: #1e7e46;
+  --error: #b3261e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1 { margin-top: 0; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: .6rem 1.1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:hover { background: var(--primary-dark); }
+
+.btn-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #cfe0f1;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: .95rem;
+}
+
+/* ---------- Flash messages ---------- */
+.flash {
+  padding: .7rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+}
+.flash-success { background: #e6f4ea; border-color: #b7dfc3; color: var(--ok); }
+.flash-error   { background: #fdecea; border-color: #f5c2be; color: var(--error); }
+
+/* ---------- Forms (shared by all admin pages) ---------- */
+label { display: block; margin: 1rem 0 .3rem; font-weight: 600; }
+input[type="text"], input[type="email"], input[type="password"],
+input[type="date"], input[type="time"], input[type="number"],
+input[type="datetime-local"], select, textarea {
+  width: 100%;
+  padding: .6rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+form .btn { margin-top: 1.2rem; }
+
+.form-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.form-row > div { flex: 1; min-width: 180px; }
+
+.avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; display: inline-block; }
+.avatar-empty { background: var(--border); }
+.avatar-initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(135deg, #526da8, #806397);
+  font-size: 1.15rem;
+  font-weight: 800;
+  vertical-align: middle;
+}
+form .avatar { width: 96px; height: 96px; }
+
+/* ---------- Cards and tables ---------- */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.2rem;
+}
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: .6rem .8rem; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: #eef2f7; }
+
+/* ---------- Login page ---------- */
+.login-page { display: grid; place-items: center; min-height: 100vh; padding: 1rem; }
+.login-box {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.8rem;
+}
+.login-box .btn { width: 100%; }
+
+/* ---------- Admin layout ---------- */
+.admin-layout { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem 0;
+}
+.sidebar-brand { font-weight: 700; font-size: 1.1rem; padding: 0 1.2rem 1rem; }
+.sidebar nav { display: flex; flex-direction: column; flex: 1; }
+.sidebar nav a {
+  color: #dbe7f3;
+  text-decoration: none;
+  padding: .65rem 1.2rem;
+}
+.sidebar nav a:hover { background: var(--primary-dark); }
+.sidebar nav a.active { background: var(--primary-dark); color: #fff; font-weight: 600; }
+.sidebar-user { padding: 1rem 1.2rem 0; border-top: 1px solid rgba(255, 255, 255, .2); font-size: .95rem; }
+.sidebar-user form { margin: .3rem 0 0; }
+.sidebar-user .btn { margin-top: 0; }
+
+.content { flex: 1; padding: 1.6rem 2rem; min-width: 0; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .admin-layout { flex-direction: column; }
+  .sidebar { width: 100%; padding: .8rem 0; }
+  .sidebar nav { flex-direction: row; flex-wrap: wrap; }
+  .content { padding: 1.2rem 1rem; }
+}
+
+/* ---------- Member A: Days 4-5 dashboard ---------- */
+.dashboard-welcome {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 1.5rem; margin: .2rem 0 1.4rem;
+}
+.dashboard-welcome h2 { margin: .15rem 0 .35rem; font-size: 1.45rem; }
+.dashboard-welcome p { margin: 0; color: #687586; }
+.dashboard-eyebrow { color: var(--primary) !important; font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+.dashboard-conference { min-width: 230px; max-width: 360px; padding: .9rem 1rem; background: #fff; border: 1px solid var(--border); border-radius: 9px; }
+.dashboard-conference span, .dashboard-conference small { display: block; color: #687586; font-size: .82rem; }
+.dashboard-conference strong { display: block; margin: .2rem 0; }
+.stats-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .9rem; margin-bottom: 1.2rem; }
+.stat-card { min-width: 0; padding: 1rem; background: #fff; border: 1px solid var(--border); border-radius: 9px; border-top: 4px solid var(--primary); }
+.stat-card-top { display: flex; justify-content: space-between; align-items: center; gap: .4rem; color: #667386; font-size: .85rem; font-weight: 600; }
+.stat-icon { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; background: #edf2f8; color: var(--primary); font-size: 1.1rem; font-weight: 700; }
+.stat-card > strong { display: block; margin: .45rem 0 .1rem; font-size: 2rem; line-height: 1.2; color: #1c2733; }
+.stat-card > small { color: #7a8593; font-size: .75rem; }
+.stat-confirmed { border-top-color: #218653; }
+.stat-pending { border-top-color: #e4a12b; }
+.stat-rejected { border-top-color: #c94b4b; }
+.stat-remaining { border-top-color: #557da8; }
+.dashboard-panels { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: 1rem; margin-bottom: 1rem; }
+.dashboard-panel { min-width: 0; padding: 1.2rem; background: #fff; border: 1px solid var(--border); border-radius: 9px; margin-bottom: 1rem; }
+.panel-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1rem; }
+.panel-heading h2 { margin: 0; font-size: 1.08rem; }
+.panel-heading p { margin: .2rem 0 0; color: #7a8593; font-size: .85rem; }
+.chart-wrap { position: relative; height: 245px; max-width: 440px; margin: 0 auto; }
+.chart-fallback { color: #7a5360; text-align: center; font-size: .85rem; }
+.capacity-number { display: flex; align-items: baseline; gap: .4rem; margin: 2rem 0 .8rem; }
+.capacity-number strong { font-size: 2.2rem; }
+.capacity-number span, .capacity-caption { color: #7a8593; font-size: .86rem; }
+.capacity-track { height: 12px; overflow: hidden; border-radius: 99px; background: #edf0f4; }
+.capacity-track span { display: block; height: 100%; border-radius: inherit; background: #218653; }
+.capacity-caption { margin: .65rem 0 1.5rem; }
+.dashboard-link { color: var(--primary); font-weight: 650; text-decoration: none; white-space: nowrap; }
+.dashboard-link:hover { text-decoration: underline; }
+.latest-heading { align-items: center; }
+.table-scroll { overflow-x: auto; }
+.latest-table { min-width: 720px; }
+.latest-table th { color: #596779; font-size: .8rem; white-space: nowrap; }
+.latest-table td { font-size: .87rem; }
+.status-badge { display: inline-block; padding: .22rem .55rem; border-radius: 99px; font-size: .75rem; font-weight: 700; white-space: nowrap; }
+.status-confirmed { background: #e5f4eb; color: #176b3c; }
+.status-pending { background: #fff3d9; color: #8b5b00; }
+.status-rejected { background: #fdeaea; color: #a52e2e; }
+.status-waiting { background: #eaf0f8; color: #365d88; }
+.empty-state { display: flex; flex-direction: column; align-items: center; gap: .25rem; padding: 2rem 1rem; color: #687586; }
+.empty-state strong { color: #263445; }
+@media (max-width: 1100px) { .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .dashboard-welcome { flex-direction: column; }
+  .dashboard-conference { width: 100%; max-width: none; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-panels { grid-template-columns: 1fr; }
+  .dashboard-panel { padding: 1rem; }
+}
+@media (max-width: 420px) { .stats-grid { grid-template-columns: 1fr; } }

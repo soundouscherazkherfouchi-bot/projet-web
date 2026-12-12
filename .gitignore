@@ -1,0 +1,14 @@
+# Local credentials: never commit
+config/config.php
+
+# User uploads: never commit (keep the folders with .gitkeep)
+uploads/certificates/*
+uploads/photos/*
+!uploads/certificates/.gitkeep
+!uploads/photos/.gitkeep
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
